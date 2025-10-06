@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Personas</title>
+    <style>
+        body {
+          font-family: Arial, sans-serif;
+          background-color: #f4f6f9;
+          margin: 0;
+          padding: 40px;
+        }
+
+        h1 {
+          color: #333;
+        }
+
+        a.button {
+          display: inline-block;
+          background-color: #28a745;
+          color: white;
+          padding: 8px 12px;
+          border-radius: 4px;
+          text-decoration: none;
+          margin-bottom: 20px;
+        }
+
+        a.button:hover {
+          background-color: #218838;
+        }
+
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          background-color: #fff;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+          padding: 12px 15px;
+          border: 1px solid #ddd;
+          text-align: left;
+        }
+
+        th {
+          background-color: #007bff;
+          color: white;
+        }
+
+        tr:nth-child(even) {
+          background-color: #f9f9f9;
+        }
+
+        .actions a,
+        .actions button {
+          margin-right: 8px;
+          text-decoration: none;
+          padding: 6px 10px;
+          border-radius: 4px;
+          font-size: 14px;
+          cursor: pointer;
+        }
+
+        .actions a {
+          background-color: #17a2b8;
+          color: white;
+        }
+
+        .actions a:hover {
+          background-color: #138496;
+        }
+
+        .actions button {
+          background-color: #dc3545;
+          color: white;
+          border: none;
+        }
+
+        .actions button:hover {
+          background-color: #c82333;
+        }
+
+        form {
+          display: inline;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Personas</h1>
+
+<a href="/persons/new" class="button">➕ Crear persona</a>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Email</th>
+        <th>Edad</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="p : ${persons}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.nombre}"></td>
+        <td th:text="${p.apellido}"></td>
+        <td th:text="${p.email}"></td>
+        <td th:text="${p.edad}"></td>
+        <td class="actions">
+            <a th:href="@{'/persons/edit/' + ${p.id}}">✏️ Editar</a>
+            <form th:action="@{'/persons/delete/' + ${p.id}}" method="post">
+                <button type="submit">🗑️ Eliminar</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
