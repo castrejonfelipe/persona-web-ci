@@ -65,3 +65,23 @@ La base de datos se inicializa automáticamente al iniciar la aplicación y se d
 ├── docker-compose.yml      # Archivo para levantar servicios Docker, incluyendo Tomcat  
 ├── pom.xml                 # Configuración de Maven con dependencias y plugins  
 └── src/                    # Código fuente Java de la aplicación
+
+###  Evidencia en Jenkis 
+
+ Este proyecto cuenta con integración continua y control de calidad automatizado para asegurar la estabilidad y calidad del código.
+
+1. **Jenkins:** Se utiliza Jenkins para la construcción y pruebas automáticas del proyecto. 
+   El estado actual del build se muestra a continuación.
+   
+<img width="1213" height="631" alt="image" src="https://github.com/user-attachments/assets/b58793b5-0434-4f28-8ba6-1d2c7fedbd11" />
+
+2.  **SonarQube:** La calidad del código es analizada mediante SonarQube, que verifica vulnerabilidades, bugs y la cobertura de pruebas.
+
+<img width="1117" height="539" alt="image" src="https://github.com/user-attachments/assets/4e6cd909-98a7-440c-b258-a94304f8cdcc" />
+
+
+3. **JFrog Artifactory:**  Publica el archivo WAR generado en un repositorio Artifactory para su distribución y despliegue
+
+<img width="1081" height="636" alt="image" src="https://github.com/user-attachments/assets/90a70f4e-bcac-43ef-af98-42507c13c67d" />
+
+
