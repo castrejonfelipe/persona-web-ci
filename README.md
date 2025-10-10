@@ -1,11 +1,70 @@
-Persona Web CI (WAR) - Demo
+# Persona Web CI
 
-Proyecto: persona-web-ci
-Empaquetado: WAR (deploy en Tomcat 10.1+)
-Base de datos: H2 en memoria
+## Descripción
 
-Instrucciones rápidas:
+Este proyecto es una aplicación web monolítica desarrollada en Java 21, que se empaqueta como un archivo WAR para ser desplegado en un servidor Tomcat 10.1 o superior. Utiliza una base de datos en memoria H2 para facilitar el desarrollo y las pruebas sin necesidad de instalar una base de datos externa.
 
-- Build: mvn clean package
-- Ejecutar con Docker Compose: docker compose up --build
-- Jenkins: configurar credenciales: artifactory-credentials-id, sonar-token, tomcat-credentials (username/password)
+Este repositorio está configurado para demostrar un pipeline de integración continua (CI) utilizando Jenkins, que incluye las etapas de construcción, pruebas, análisis de calidad con SonarQube y publicación del artefacto en Artifactory.
+
+---
+
+## Requisitos Previos
+
+Necesitas tener instaladas y configuradas las siguientes herramientas:
+
+- Java 21 o superior
+- Maven 3.8 o superior
+- Docker y Docker Compose
+- Jenkins (con plugins para SonarQube y Artifactory)
+- Servidor Tomcat 10.1+ para despliegue manual (opcional)
+
+---
+
+## Cómo construir y ejecutar el proyecto localmente
+
+### 1. Clonar el repositorio
+
+   git clone https://github.com/castrejonfelipe/persona-web-ci.git
+   cd persona-web-ci
+
+2. Construir el proyecto con Maven
+   mvn clean package
+
+3. Ejecutar con Docker Compose
+
+    docker compose up --build
+
+#### Pipeline de Integración Continua con Jenkins
+
+    El proyecto tiene configurado un Jenkinsfile que define las siguientes etapas automáticas:
+    
+    Build: Compila la aplicación con Maven.
+    
+    Test: Ejecuta las pruebas unitarias para validar que el código funciona correctamente.
+    
+    SonarQube: Analiza la calidad del código para detectar errores, vulnerabilidades y malas prácticas.
+    
+    Artifactory: Publica el archivo WAR generado en un repositorio Artifactory para su distribución y despliegue.
+
+#### Configuración necesaria en Jenkins
+
+    Para que el pipeline funcione correctamente, debes configurar en Jenkins las siguientes credenciales y parámetros:
+    
+    Credenciales para acceder a Artifactory (artifactory-credentials-id).
+    
+    Token o usuario para SonarQube (sonar-token).
+
+####  Base de datos en memoria H2
+
+    Esta aplicación utiliza H2, una base de datos en memoria ligera y rápida, ideal para desarrollo y pruebas, ya que no requiere configuración externa ni instalación.
+    
+    La base de datos se inicializa automáticamente al iniciar la aplicación y se destruye cuando se detiene el servidor.
+
+#### Estructura del proyecto
+
+    .
+    ├── Dockerfile              # Configuración para construir la imagen Docker de la aplicación
+    ├── Jenkinsfile             # Pipeline declarativo para Jenkins CI/CD
+    ├── docker-compose.yml      # Archivo para levantar servicios Docker, incluyendo Tomcat
+    ├── pom.xml                 # Configuración de Maven con dependencias y plugins
+    └── src/                    # Código fuente Java de la aplicación
