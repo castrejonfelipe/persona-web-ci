@@ -24,47 +24,44 @@ Necesitas tener instaladas y configuradas las siguientes herramientas:
 
 ### 1. Clonar el repositorio
 
-   git clone https://github.com/castrejonfelipe/persona-web-ci.git
-   cd persona-web-ci
+git clone https://github.com/castrejonfelipe/persona-web-ci.git  
+cd persona-web-ci
 
-2. Construir el proyecto con Maven
-   mvn clean package
+### 2. Construir el proyecto con Maven
 
-3. Ejecutar con Docker Compose
+mvn clean package
 
-    docker compose up --build
+### 3. Ejecutar con Docker Compose
+
+docker compose up --build
 
 #### Pipeline de Integración Continua con Jenkins
 
-    El proyecto tiene configurado un Jenkinsfile que define las siguientes etapas automáticas:
-    
-    Build: Compila la aplicación con Maven.
-    
-    Test: Ejecuta las pruebas unitarias para validar que el código funciona correctamente.
-    
-    SonarQube: Analiza la calidad del código para detectar errores, vulnerabilidades y malas prácticas.
-    
-    Artifactory: Publica el archivo WAR generado en un repositorio Artifactory para su distribución y despliegue.
+El proyecto tiene configurado un Jenkinsfile que define las siguientes etapas automáticas:
+
+- Build: Compila la aplicación con Maven.
+- Test: Ejecuta las pruebas unitarias para validar que el código funciona correctamente.
+- SonarQube: Analiza la calidad del código para detectar errores, vulnerabilidades y malas prácticas.
+- Artifactory: Publica el archivo WAR generado en un repositorio Artifactory para su distribución y despliegue.
 
 #### Configuración necesaria en Jenkins
 
-    Para que el pipeline funcione correctamente, debes configurar en Jenkins las siguientes credenciales y parámetros:
-    
-    Credenciales para acceder a Artifactory (artifactory-credentials-id).
-    
-    Token o usuario para SonarQube (sonar-token).
+Para que el pipeline funcione correctamente, debes configurar en Jenkins las siguientes credenciales y parámetros:
 
-####  Base de datos en memoria H2
+- Credenciales para acceder a Artifactory (artifactory-credentials-id).
+- Token o usuario para SonarQube (sonar-token).
 
-    Esta aplicación utiliza H2, una base de datos en memoria ligera y rápida, ideal para desarrollo y pruebas, ya que no requiere configuración externa ni instalación.
-    
-    La base de datos se inicializa automáticamente al iniciar la aplicación y se destruye cuando se detiene el servidor.
+#### Base de datos en memoria H2
+
+Esta aplicación utiliza H2, una base de datos en memoria ligera y rápida, ideal para desarrollo y pruebas, ya que no requiere configuración externa ni instalación.
+
+La base de datos se inicializa automáticamente al iniciar la aplicación y se destruye cuando se detiene el servidor.
 
 #### Estructura del proyecto
 
-    .
-    ├── Dockerfile              # Configuración para construir la imagen Docker de la aplicación
-    ├── Jenkinsfile             # Pipeline declarativo para Jenkins CI/CD
-    ├── docker-compose.yml      # Archivo para levantar servicios Docker, incluyendo Tomcat
-    ├── pom.xml                 # Configuración de Maven con dependencias y plugins
-    └── src/                    # Código fuente Java de la aplicación
+.  
+├── Dockerfile              # Configuración para construir la imagen Docker de la aplicación  
+├── Jenkinsfile             # Pipeline declarativo para Jenkins CI/CD  
+├── docker-compose.yml      # Archivo para levantar servicios Docker, incluyendo Tomcat  
+├── pom.xml                 # Configuración de Maven con dependencias y plugins  
+└── src/                    # Código fuente Java de la aplicación
