@@ -1,18 +1,30 @@
 package com.example.persona.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 @Entity
 public class Person {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @NotBlank(message = "El nombre es obligatorio")
     private String nombre;
+
+    @NotBlank(message = "El apellido es obligatorio")
     private String apellido;
+
+    @Email(message = "Email no es válido")
     private String email;
+
+    @NotNull(message = "La edad es obligatoria")
+    @Min(value = 0, message = "La edad debe ser positiva")
     private Integer edad;
 
-    // getters & setters
+    // Getters y setters
+
     public Long getId() {
         return id;
     }
