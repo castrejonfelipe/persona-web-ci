@@ -9,7 +9,6 @@ pipeline {
     }
 
     stages {
-
         stage('Build') {
             agent {
                 docker {
@@ -37,7 +36,6 @@ pipeline {
             post {
                 always {
                     junit 'target/surefire-reports/*.xml'
-
                 }
             }
         }
@@ -63,6 +61,12 @@ pipeline {
         }
 
         stage('Publish to Artifactory') {
+            agent {
+                docker {
+                    image 'maven:3.9.6-eclipse-temurin-21'
+                    args '-e HOME=/root -u 0'
+                }
+            }
             steps {
                 script {
                     echo "Subiendo WAR a Artifactory mediante File Spec..."
@@ -84,7 +88,6 @@ pipeline {
                     }
                     """
                     server.upload spec: uploadSpec
-                    
                 }
             }
         }
