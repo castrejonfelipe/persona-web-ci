@@ -86,4 +86,11 @@ La base de datos se inicializa automáticamente al iniciar la aplicación y se d
 
    <img width="1081" height="636" alt="image" src="https://github.com/user-attachments/assets/90a70f4e-bcac-43ef-af98-42507c13c67d" />
 
+4. **Proyecto persona-web-ci**
+
+  <img width="1104" height="271" alt="image" src="https://github.com/user-attachments/assets/8b3aa69a-3e5c-40ae-aceb-6f092c36f3a9" />
+
+  <img width="429" height="476" alt="image" src="https://github.com/user-attachments/assets/690275a6-d7a4-4ce0-a757-1d9b7ff16404" />
+
+
 
