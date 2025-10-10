@@ -19,6 +19,7 @@ pipeline {
             steps {
                 echo "Compilando proyecto Java..."
                 sh 'mvn clean package -DskipTests'
+                stash name: 'war-file', includes: 'target/*.war'
             }
         }
 
@@ -61,15 +62,10 @@ pipeline {
         }
 
         stage('Publish to Artifactory') {
-            agent {
-                docker {
-                    image 'maven:3.9.6-eclipse-temurin-21'
-                    args '-e HOME=/root -u 0'
-                }
-            }
             steps {
                 script {
                     echo "Subiendo WAR a Artifactory mediante File Spec..."
+                    unstash 'war-file' // Recupera el WAR generado
 
                     def server = Artifactory.server(ARTIFACTORY_SERVER)
                     def pom = readMavenPom file: 'pom.xml'
@@ -96,6 +92,7 @@ pipeline {
     post {
         success {
             echo "Pipeline completado exitosamente: WAR subido a Artifactory"
+            unstash 'war-file' // Asegúrate de que esté presente para archivarlo
             archiveArtifacts artifacts: 'target/*.war', fingerprint: true
         }
         failure {
