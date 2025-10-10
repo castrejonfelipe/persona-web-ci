@@ -18,14 +18,22 @@ public class PersonServiceImpl implements PersonService {
     }
 
     @Override
-    public List<Person> findAll() { return repo.findAll(); }
+    public List<Person> findAll() {
+        return repo.findAll();
+    }
 
     @Override
-    public Optional<Person> findById(Long id) { return repo.findById(id); }
+    public Optional<Person> findById(Long id) {
+        return repo.findById(id);
+    }
 
     @Override
-    public Person save(Person p) { return repo.save(p); }
+    public Person save(Person p) {
+        return repo.save(p);
+    }
 
     @Override
-    public void deleteById(Long id) { repo.deleteById(id); }
+    public void deleteById(Long id) {
+        repo.deleteById(id);
+    }
 }

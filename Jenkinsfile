@@ -84,7 +84,7 @@ pipeline {
                     }
                     """
                     server.upload spec: uploadSpec
-                    server.publishBuildInfo()
+                    
                 }
             }
         }
